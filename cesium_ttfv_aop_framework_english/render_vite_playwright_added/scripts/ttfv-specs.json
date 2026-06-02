@@ -1,0 +1,160 @@
+{
+  "protocolDefaults": {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "timeoutMs": 120000,
+    "cameraStableFrames": 5,
+    "tileStableFrames": 5,
+    "frameGuardMs": 100,
+    "screenshotThresholds": {
+      "nonBackgroundPixelRatio": 0.01,
+      "centralVariance": 20,
+      "centralNonBackgroundRatio": 0.005,
+      "backgroundTolerance": 12
+    }
+  },
+  "datasets": [
+    {
+      "name": "small",
+      "url": "http://fzzt.fzjhdn.com:19005/model/t0tmk7d0N/tileset.json",
+      "cameraPoseKey": "small"
+    }
+  ],
+  "configurations": {
+    "baseline": {
+      "label": "P1 cold+fixed",
+      "cachePolicy": "cold",
+      "cameraMode": "fixed",
+      "cesiumOptions": {
+        "maximumScreenSpaceError": 16
+      }
+    },
+    "warm_fixed": {
+      "label": "P2 warm+fixed",
+      "cachePolicy": "warm",
+      "cameraMode": "fixed",
+      "cesiumOptions": {
+        "maximumScreenSpaceError": 16
+      }
+    },
+    "cold_varied": {
+      "label": "P3 cold+varied",
+      "cachePolicy": "cold",
+      "cameraMode": "varied",
+      "cesiumOptions": {
+        "maximumScreenSpaceError": 16
+      }
+    },
+    "engineering": {
+      "label": "Engineering",
+      "cachePolicy": "cold",
+      "cameraMode": "fixed",
+      "cesiumOptions": {
+        "maximumScreenSpaceError": 24,
+        "skipLevelOfDetail": true,
+        "dynamicScreenSpaceError": true,
+        "foveatedScreenSpaceError": true
+      }
+    },
+    "stress": {
+      "label": "Stress",
+      "cachePolicy": "cold",
+      "cameraMode": "fixed",
+      "cesiumOptions": {
+        "maximumScreenSpaceError": 8,
+        "skipLevelOfDetail": false,
+        "dynamicScreenSpaceError": false,
+        "foveatedScreenSpaceError": false,
+        "loadSiblings": true
+      }
+    },
+    "podl": {
+      "label": "PODL preset",
+      "cachePolicy": "cold",
+      "cameraMode": "fixed",
+      "cesiumOptions": {
+        "maximumScreenSpaceError": 16,
+        "skipLevelOfDetail": true,
+        "immediatelyLoadDesiredLevelOfDetail": false,
+        "progressiveResolutionHeightFraction": 0,
+        "skipScreenSpaceErrorFactor": 16
+      }
+    },
+    "boundary_stress": {
+      "label": "Boundary stress",
+      "cachePolicy": "cold",
+      "cameraMode": "fixed",
+      "cesiumOptions": {
+        "maximumScreenSpaceError": 64,
+        "baseScreenSpaceError": 1024,
+        "skipLevels": 5,
+        "skipScreenSpaceErrorFactor": 32,
+        "cullRequestsWhileMovingMultiplier": 100,
+        "cacheBytes": 1073741824,
+        "maximumCacheOverflowBytes": 1073741824,
+        "progressiveResolutionHeightFraction": 1,
+        "dynamicScreenSpaceErrorDensity": 0.01,
+        "dynamicScreenSpaceErrorFactor": 48,
+        "dynamicScreenSpaceErrorHeightFalloff": 1,
+        "foveatedConeSize": 1,
+        "foveatedMinimumScreenSpaceErrorRelaxation": 32,
+        "foveatedTimeDelay": 2,
+        "skipLevelOfDetail": true,
+        "immediatelyLoadDesiredLevelOfDetail": true,
+        "loadSiblings": true,
+        "cullWithChildrenBounds": true,
+        "cullRequestsWhileMoving": true,
+        "preferLeaves": true,
+        "dynamicScreenSpaceError": true,
+        "foveatedScreenSpaceError": true,
+        "preloadFlightDestinations": true
+      }
+    }
+  },
+  "experiments": {
+    "rq1": [
+      {
+        "approach": "naive",
+        "configuration": "baseline"
+      },
+      {
+        "approach": "framework",
+        "configuration": "baseline"
+      }
+    ],
+    "rq2": [
+      {
+        "approach": "naive",
+        "configuration": "baseline"
+      },
+      {
+        "approach": "framework",
+        "configuration": "baseline"
+      }
+    ],
+    "rq3": [
+      {
+        "approach": "framework",
+        "configuration": "baseline"
+      },
+      {
+        "approach": "framework",
+        "configuration": "warm_fixed"
+      },
+      {
+        "approach": "framework",
+        "configuration": "cold_varied"
+      },
+      {
+        "approach": "framework",
+        "configuration": "podl"
+      },
+      {
+        "approach": "framework",
+        "configuration": "boundary_stress"
+      }
+    ]
+  }
+}
